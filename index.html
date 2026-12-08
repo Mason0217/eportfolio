@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mason Li — ePortfolio</title>
+<meta name="description" content="ePortfolio of Mason Li: information management, data modelling, and ontology engineering. Master of Applied Data Science, University of Victoria.">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#faf7f2;
+    --paper-2:#f3eee6;
+    --ink:#15201d;
+    --ink-soft:#3d4a45;
+    --muted:#6b7873;
+    --line:#e2dbd0;
+    --line-2:#d3c9ba;
+    --accent:#0d5a51;
+    --accent-2:#e4efe9;
+    --amber:#b8622f;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16.5px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% 0%,rgba(13,90,81,.045),transparent 42%),
+                     radial-gradient(circle at 92% 8%,rgba(184,98,47,.05),transparent 38%);
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(13,90,81,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0}
+  p{margin:0 0 1.05em}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,247,242,.86);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{font-family:var(--serif);font-size:19px;letter-spacing:.01em}
+  .brand span{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{font-size:12.8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);border:0;padding:4px 0;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .3s ease}
+  .nav-links a:hover::after,.nav-links a.active::after{right:0}
+  .nav-links a.active{color:var(--accent)}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:82px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .eyebrow i{width:26px;height:1px;background:var(--line-2);display:block}
+  .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:end}
+  h1{font-size:clamp(46px,7vw,78px);line-height:.96;letter-spacing:-.025em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-family:var(--serif);font-size:21px;line-height:1.58;color:var(--ink-soft);margin-top:22px;max-width:40ch}
+  .hero-side{border-left:1px solid var(--line-2);padding-left:26px}
+  .hero-side p{font-size:13.6px;line-height:1.7;color:var(--muted);margin:0 0 14px}
+  .hero-side strong{color:var(--ink);font-weight:500}
+  .hero-side .kicker{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+  .chip{font-size:12px;letter-spacing:.04em;padding:6px 13px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-soft);background:rgba(255,255,255,.5)}
+  .chip b{font-weight:500;color:var(--ink)}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero-side{border-left:0;border-top:1px solid var(--line-2);padding:22px 0 0}}
+
+  /* ---------- section shell ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:auto 1fr;column-gap:24px;margin-bottom:46px;align-items:start}
+  .sec-num{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--amber);white-space:nowrap;grid-row:1;align-self:end;padding-bottom:12px}
+  .sec-head h2{font-size:clamp(28px,4vw,40px);line-height:1.15;grid-column:2;grid-row:1}
+  .sec-head .sub{font-size:14.5px;color:var(--muted);margin:10px 0 0;max-width:54ch;grid-column:2;grid-row:2;line-height:1.65}
+  @media(max-width:700px){
+    .sec-head{grid-template-columns:1fr}
+    .sec-num{grid-row:1;align-self:start;padding:0 0 8px}
+    .sec-head h2{grid-column:1;grid-row:2}
+    .sec-head .sub{grid-column:1;grid-row:3}
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;margin-bottom:52px}
+  .about-body p{font-size:17px}
+  .about-body .drop::first-letter{font-family:var(--serif);font-size:56px;float:left;line-height:.82;padding:6px 10px 0 0;color:var(--accent)}
+  .about-side h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-family:var(--sans);color:var(--muted);margin-bottom:16px;font-weight:500}
+  .about-side ul{margin:0 0 26px;padding:0;list-style:none}
+  .about-side li{font-size:14.5px;padding:9px 0;border-bottom:1px dotted var(--line-2);display:flex;justify-content:space-between;gap:14px}
+  .about-side li:last-child{border-bottom:0}
+  .about-side li span:first-child{color:var(--muted);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+  .about-side li span:last-child{text-align:right;font-weight:500}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:34px}}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .card{background:#fffdf9;border:1px solid var(--line);border-radius:4px;padding:28px 28px 26px;position:relative;transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -20px rgba(21,32,29,.35);border-color:var(--line-2)}
+  .card .tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;display:block}
+  .card h3{font-size:22px;margin-bottom:4px;line-height:1.25}
+  .card .when{font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-bottom:14px;display:block}
+  .card p{font-size:14.6px;line-height:1.68;color:var(--ink-soft);margin-bottom:10px}
+  .card ul{margin:10px 0 0;padding-left:16px}
+  .card li{font-size:14.2px;color:var(--ink-soft);margin-bottom:6px;line-height:1.6}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+
+  /* ---------- projects ---------- */
+  .project{border-top:1px solid var(--line-2);padding-top:34px;margin-top:44px}
+  .project:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .proj-head{display:grid;grid-template-columns:1fr 260px;gap:40px;margin-bottom:26px}
+  .proj-head h3{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin-bottom:10px}
+  .proj-kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;display:block}
+  .proj-facts{border-left:1px solid var(--line-2);padding-left:22px}
+  .proj-facts div{font-size:12.8px;color:var(--muted);padding:5px 0;display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line)}
+  .proj-facts div:last-child{border-bottom:0}
+  .proj-facts b{color:var(--ink);font-weight:500;text-align:right}
+  .fields{display:grid;grid-template-columns:132px 1fr;gap:0;margin:22px 0 0;border-top:1px solid var(--line)}
+  .fields dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:15px 0;border-bottom:1px solid var(--line)}
+  .fields dd{margin:0;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7;color:var(--ink-soft)}
+  .fields dd strong{color:var(--ink);font-weight:500}
+  @media(max-width:860px){.proj-head{grid-template-columns:1fr}.proj-facts{border-left:0;border-top:1px solid var(--line-2);padding:18px 0 0}.fields{grid-template-columns:1fr}.fields dt{padding-bottom:2px;border-bottom:0}.fields dd{padding-top:0}}
+
+  figure{margin:34px 0 0}
+  figure.portrait{max-width:690px;margin-left:auto;margin-right:auto}
+  figure.small{max-width:560px}
+  figure img{width:100%;display:block;border:1px solid var(--line-2);border-radius:3px;background:#fff;cursor:zoom-in}
+  figcaption{font-size:12.6px;color:var(--muted);margin-top:10px;line-height:1.6;display:flex;gap:8px}
+  figcaption b{color:var(--ink-soft);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;white-space:nowrap;padding-top:2px}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin-top:14px;padding-left:0}
+  .tl{display:grid;grid-template-columns:96px 26px 1fr;gap:0;align-items:start}
+  .tl .date{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;padding-top:15px}
+  .tl .rail{position:relative;height:100%;display:flex;justify-content:center}
+  .tl .rail::before{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--line-2)}
+  .tl .dot{width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--accent);margin-top:19px;position:relative;z-index:1}
+  .tl.mine .dot{background:var(--accent);box-shadow:0 0 0 4px var(--accent-2)}
+  .tl .body{padding:12px 0 26px 20px;border-bottom:1px solid var(--line)}
+  .tl:last-child .body{border-bottom:0}
+  .tl h4{font-size:18.5px;margin-bottom:4px}
+  .tl p{font-size:14.4px;color:var(--ink-soft);margin:0}
+  .tl .role{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-left:8px}
+  @media(max-width:640px){.tl{grid-template-columns:70px 20px 1fr}.tl .body{padding-left:14px}}
+
+  /* ---------- gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .gallery .wide{grid-column:1 / -1}
+  .gitem{background:#fffdf9;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+  .gitem .ph{overflow:hidden;background:#f6f2ec;border-bottom:1px solid var(--line);padding:12px}
+  .gitem img{width:100%;display:block;cursor:zoom-in;transition:transform .5s ease}
+  .gitem:hover img{transform:scale(1.015)}
+  .gitem .cap{padding:16px 18px 18px}
+  .gitem .cap b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+  .gitem .cap span{font-size:14px;color:var(--ink-soft);line-height:1.6;display:block}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+
+  .doclist{margin-top:40px;border-top:1px solid var(--line-2)}
+  .doc{display:grid;grid-template-columns:1fr 130px 92px;gap:18px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);font-size:14.6px}
+  .doc .name{color:var(--ink)}
+  .doc .name span{display:block;font-size:12.4px;color:var(--muted);margin-top:2px}
+  .doc .kind{font-size:10.6px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .doc .go{text-align:right}
+  .doc .go a{font-size:11.6px;letter-spacing:.12em;text-transform:uppercase;border:0;border-bottom:1px solid rgba(13,90,81,.35);padding-bottom:2px;white-space:nowrap}
+  @media(max-width:640px){.doc{grid-template-columns:1fr;gap:4px}.doc .go{text-align:left}}
+
+  /* ---------- reflection ---------- */
+  .reflect{display:grid;grid-template-columns:repeat(2,1fr);gap:0 54px}
+  .rf{padding:26px 0;border-top:1px solid var(--line)}
+  .rf .n{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--amber);display:block;margin-bottom:10px}
+  .rf h4{font-size:21px;margin-bottom:10px;line-height:1.3}
+  .rf p{font-size:14.8px;color:var(--ink-soft);margin:0}
+  .pull{grid-column:1 / -1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;margin:6px 0 0}
+  .pull blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(21px,3vw,27px);line-height:1.45;margin:0;color:var(--ink);max-width:26ch}
+  .pull blockquote span{color:var(--accent);font-style:normal}
+  @media(max-width:860px){.reflect{grid-template-columns:1fr;gap:0}}
+
+  /* ---------- skills ---------- */
+  .skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .sk{border-top:2px solid var(--ink);padding-top:16px}
+  .sk h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:12px}
+  .sk ul{margin:0;padding:0;list-style:none}
+  .sk li{font-size:13.9px;color:var(--ink-soft);padding:4px 0;line-height:1.55}
+  .sk li span{color:var(--muted);font-size:12.4px;display:block}
+  @media(max-width:860px){.skillgrid{grid-template-columns:1fr;gap:22px}}
+
+  /* ---------- footer ---------- */
+  footer{padding:66px 0 54px;background:var(--ink);color:#eae5dc}
+  footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+  footer h2{font-size:clamp(28px,4.4vw,44px);color:#faf7f2;line-height:1.12;margin-bottom:14px}
+  footer p{font-size:14.4px;color:#b7bdb6;max-width:44ch}
+  footer a{color:#f4efe6;border-bottom-color:rgba(244,239,230,.4)}
+  .contact{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .contact .ln{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f9a92;margin-bottom:6px}
+  .qrbox{margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .qrbox img{width:116px;height:116px;background:#fff;padding:7px;border-radius:3px;display:block}
+  .qrbox span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8f9a92}
+  .contact a{font-size:16px;font-family:var(--serif)}
+  .colophon{margin-top:44px;padding-top:20px;border-top:1px solid rgba(234,229,220,.18);font-size:11.6px;color:#8f9a92;letter-spacing:.04em;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;background:rgba(14,20,18,.93);display:none;align-items:center;justify-content:center;z-index:99;padding:30px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:96vw;max-height:92vh;border:1px solid rgba(255,255,255,.2)}
+
+  /* ---------- reveal ---------- */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rv{animation:fadeUp .75s ease both}
+  @media (prefers-reduced-motion:reduce){.rv{animation:none;opacity:1;transform:none}}
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff;background-image:none;font-size:11.2pt}
+    nav{position:static;background:#fff;backdrop-filter:none}
+    section{padding:34px 0}
+    header.hero{padding:34px 0 30px}
+    .hero-grid{grid-template-columns:1.5fr 1fr}
+    .gitem .ph{padding:6px}
+    figure img,.gitem img{max-height:none}
+    img,figure,.card,.gitem,.rf,.tl .body,.doc,.pull{break-inside:avoid}
+    h1,h2,h3,h4,dt{break-after:avoid}
+    footer{background:#fff;color:var(--ink);padding:34px 0 0}
+    footer h2,footer p,footer a{color:var(--ink)}
+    footer a{border-bottom-color:var(--line-2)}
+    .colophon{color:var(--muted);border-top-color:var(--line)}
+    .lb{display:none!important}
+    .sec-head{margin-bottom:26px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span>ePortfolio</span>Mason Li</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span>CSC501 · Algorithms and Data Models</span><i></i><span>University of Victoria · Fall 2026</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>Mason <em>Li</em></h1>
+        <p class="lede">I work on the unglamorous half of data: making a number defensible — with its date, its category meaning, and its source still attached.</p>
+        <div class="meta-row">
+          <span class="chip"><b>Victoria, BC</b></span>
+          <span class="chip">Master of Applied Data Science</span>
+          <span class="chip">Information Management &amp; Systems</span>
+          <span class="chip">3 yrs IT operations</span>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="kicker">The question I keep returning to</div>
+        <p><strong>“A fund reports 31% in technology.”</strong></p>
+        <p>Is that a fact, or a claim with missing context? Answering it took a twelve-relation schema, an OWL ontology and a validated knowledge graph.</p>
+        <p>This portfolio is the record of how I learned to ask that question properly.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">01</div>
+      <h2>About me — purpose before credentials</h2>
+      <p class="sub">Education and employment, in the order they shaped how I work.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-body rv">
+        <p class="drop">I came to data science from information management, which is a quieter discipline than it sounds. At Nanjing Forestry University I studied how records are organised, and why a classification scheme is a decision rather than a detail — two people can file the same company under different sectors and both be internally consistent.</p>
+        <p>Then I spent three years as an IT administrator, where I learned the other half of the job: a report is only worth the validation behind it. I cleaned and reconciled business data, produced recurring operational reports, and worked across departments with people who needed an answer before they needed an explanation.</p>
+        <p>The Master of Applied Data Science at UVic is where those two halves met. I now build models that are strict enough to be checked — keys, constraints, ontologies, validators — and interfaces plain enough that someone will actually use them. My aim after graduation is straightforward: to be the person a team trusts when the data has to be right, not merely present.</p>
+      </div>
+      <aside class="about-side rv">
+        <h3>At a glance</h3>
+        <ul>
+          <li><span>Based in</span><span>Victoria, BC</span></li>
+          <li><span>Currently</span><span>MADS, UVic</span></li>
+          <li><span>Before that</span><span>IT administrator, 3 yrs</span></li>
+          <li><span>Undergraduate</span><span>Nanjing Forestry University</span></li>
+          <li><span>Working languages</span><span>English, Mandarin</span></li>
+          <li><span>Looking for</span><span>Data / analytics roles, co-op</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="cards">
+      <article class="card rv">
+        <span class="tag">Education</span>
+        <h3>Master of Applied Data Science</h3>
+        <span class="when">University of Victoria · 2025–2027 · Victoria, BC</span>
+        <p>Graduate training in data modelling, algorithms and applied analytics. CSC501 (Algorithms and Data Models) is the spine of this portfolio: conceptual design, relational implementation, and a semantic layer over the same domain.</p>
+        <ul>
+          <li>Algorithm and data model design; ERD and schema reasoning</li>
+          <li>SQL, Python and reproducible analytical workflows</li>
+          <li>Team delivery across six graded milestones</li>
+        </ul>
+      </article>
+
+      <article class="card rv">
+        <span class="tag">Education</span>
+        <h3>BSc, Information Management and Systems</h3>
+        <span class="when">Nanjing Forestry University · Nanjing, China</span>
+        <p>Foundations in information organisation, database systems and management, with economics coursework. This is where I first noticed that metadata — the description around the data — decides what the data can be used for.</p>
+        <ul>
+          <li>Information organisation and classification</li>
+          <li>Database fundamentals and information systems</li>
+        </ul>
+      </article>
+
+      <article class="card rv" style="grid-column:1 / -1">
+        <span class="tag">Employment history</span>
+        <h3>IT Administrator · three years</h3>
+        <span class="when">Full-time, cross-department IT operations</span>
+        <p>I was the person between the system and the people using it. Daily work included validating and cleaning business data, generating recurring operational reports, and coordinating with other departments to make sure the figures that left the building were accurate and on time.</p>
+        <ul>
+          <li>Data validation and cleanup for operational reporting</li>
+          <li>Recurring report production under fixed deadlines</li>
+          <li>Independent work across departments, with accuracy as the acceptance criterion</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">02</div>
+      <h2>Academic and industry projects</h2>
+      <p class="sub">Two projects, described the same way: what the problem was, what I owned, and what I can now do because of it.</p>
+    </div>
+
+    <!-- Project 01 -->
+    <article class="project rv">
+      <div class="proj-head">
+        <div>
+          <span class="proj-kicker">Project 01 · CSC501, Fall 2026 · three-person team</span>
+          <h3>Extending FIBO to represent time-varying ETF allocations</h3>
+        </div>
+        <div class="proj-facts">
+          <div><span>Team</span><b>3 members</b></div>
+          <div><span>Relations modelled</span><b>12</b></div>
+          <div><span>Ontology classes</span><b>12</b></div>
+          <div><span>RDF triples (ABox)</span><b>356</b></div>
+          <div><span>SPARQL queries</span><b>6</b></div>
+          <div><span>Tests passing</span><b>189</b></div>
+        </div>
+      </div>
+
+      <dl class="fields">
+        <dt>Problem</dt>
+        <dd>An ETF factsheet says “31% technology”. That percentage is only meaningful with three things attached: <strong>when</strong> it was reported, <strong>which classification scheme</strong> the provider meant, and <strong>which captured source</strong> it came from. Existing fact-sheet views and earlier fund-reporting models covered funds, dates and weights — but not the link between a dated disclosure, its category context and its retained evidence.</dd>
+
+        <dt>Objective</dt>
+        <dd>Model dated sector and geographic allocation disclosures so that a customer’s dated holding stays separate from a provider’s published breakdown, and connect every allocation entry to a category meaning and a captured source. Reuse the Financial Industry Business Ontology (FIBO) where it genuinely fits, and extend it — explicitly, in writing — where it does not.</dd>
+
+        <dt>My role</dt>
+        <dd>I owned the <strong>semantic layer</strong>: the OWL ontology, the identity policy, the FIBO alignment, the explicit graph validator and the backend hook that runs it. I also assembled the Milestone 3 slide, wrote the Milestone 4 report section on queries, DML and reproducibility, and helped shape the final poster and five-minute talk.</dd>
+
+        <dt>What I built</dt>
+        <dd>Twelve relations became twelve OWL classes — the whole schema, not a sample. The 13 foreign keys became 17 object properties (with five declared inverses), and the 38 scalar columns became 37 datatype properties. On top of that: 26 restrictions across nine classes, eleven functional properties, four <code>owl:hasKey</code> declarations, three disjointness axioms and one property chain. Seven classes specialise published FIBO terms and three FIBO properties are reused as super-properties; two candidates are <strong>refused with a written rationale</strong> — FIBO’s investment-policy classes, because FIBO records an intended allocation while this model records a dated disclosure, and its <code>Publisher</code> role, because one relation here is both issuer and publisher.</dd>
+
+        <dt>Verification</dt>
+        <dd>A validator checks what OWL cannot: weight ranges, <code>Complete</code> totals within 0.005, dimension agreement, required identifiers, closed value sets, ISIN and ticker shapes, composite uniqueness and capture-file existence. Every rule is declared as either <code>OWL_ENFORCED</code> or <code>EXPLICIT</code>, and a CLI flag prints the split. On the team’s synthetic 356-triple graph the validator reports zero issues; the six SPARQL queries reproduce all six SQL result sets exactly (8, 2, 5, 5, 5, 17 rows); and the integrated suite finished at 189 passing tests.</dd>
+
+        <dt>Capabilities gained</dt>
+        <dd>Practical OWL modelling (domains, ranges, restrictions, keys, property chains); deciding when to reuse a standard and when to refuse it; designing validation that fails loudly and leaves rejected writes untouched; and delivering all of it inside a three-person team working through branches and pull requests.</dd>
+      </dl>
+
+      <figure class="portrait">
+        <img src="assets/erd.png" alt="Revised conceptual ER diagram for dated ETF allocation disclosures, twelve entities with relationship diamonds and crow's-foot cardinalities">
+        <figcaption><b>Artifact 01</b><span>Revised conceptual ERD, 30 October 2026. Twelve entities, thirteen foreign keys, identity rules documented on the second page rather than left implicit.</span></figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/architecture.png" alt="Architecture diagram: Flask routes, business helpers, graph repositories with SPARQL, and an Oxigraph store holding data and ontology">
+        <figcaption><b>Artifact 02</b><span>Milestone 5 architecture: interface, business rules, graph repositories, and the Oxigraph store that holds the ABox and the ontology in separate named graphs.</span></figcaption>
+      </figure>
+
+      <figure class="small">
+        <img src="assets/protege.png" alt="Protégé 5.6 class hierarchy showing the twelve ETF allocation classes, including subclasses of FIBO terms">
+        <figcaption><b>Artifact 03</b><span>The ontology as inspected in Protégé 5.6 — two read-only inspections recorded between v1.0 and v1.1.0, kept as evidence rather than assertion.</span></figcaption>
+      </figure>
+    </article>
+
+    <!-- Project 02 -->
+    <article class="project rv">
+      <div class="proj-head">
+        <div>
+          <span class="proj-kicker">Project 02 · graduate coursework · team lead</span>
+          <h3>E-commerce supply chain optimisation</h3>
+        </div>
+        <div class="proj-facts">
+          <div><span>Team</span><b>4 members</b></div>
+          <div><span>My role</span><b>Project lead</b></div>
+          <div><span>Tools</span><b>Python, Excel</b></div>
+          <div><span>Output</span><b>Models + report</b></div>
+        </div>
+      </div>
+
+      <dl class="fields">
+        <dt>Problem</dt>
+        <dd>Distribution routing and inventory planning decisions were being made on intuition, which made it impossible to compare options or defend a choice afterwards.</dd>
+
+        <dt>Objective</dt>
+        <dd>Build models that make the trade-off explicit — cost against service level — and present the result in a form a non-technical reader could act on.</dd>
+
+        <dt>My role</dt>
+        <dd>Led a four-person team: scoped the problem, split the modelling work, built the Python optimisation models for routing and inventory, and produced the final analytical report with Excel visualisations.</dd>
+
+        <dt>Outcome</dt>
+        <dd>Delivered a set of optimisation models plus a full written report communicating the recommended plan and its assumptions to stakeholders — the first time I had to make a model legible to someone who would never read the code.</dd>
+
+        <dt>Capabilities gained</dt>
+        <dd>Coordinating a small team under a deadline; translating an optimisation result into a decision; and the habit of stating assumptions next to conclusions.</dd>
+      </dl>
+    </article>
+
+    <!-- Timeline -->
+    <div class="project rv">
+      <span class="proj-kicker" style="display:block;margin-bottom:18px">How the CSC501 work developed</span>
+      <div class="timeline">
+        <div class="tl">
+          <div class="date">Oct 2026</div>
+          <div class="rail"><div class="dot"></div></div>
+          <div class="body">
+            <h4>Milestone 2 — Background and conceptual design</h4>
+            <p>Literature on FIBO and fund reporting, plus the first full ERD. Learning to justify a cardinality instead of assuming one.</p>
+          </div>
+        </div>
+        <div class="tl mine">
+          <div class="date">Oct 2026</div>
+          <div class="rail"><div class="dot"></div></div>
+          <div class="body">
+            <h4>Milestone 3 — Three-minute talk <span class="role">slide assembly</span></h4>
+            <p>A single slide explaining why a dated disclosure differs from an intended allocation. I assembled and re-laid out the slide; the argument had to survive being compressed into three minutes.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="date">Nov 2026</div>
+          <div class="rail"><div class="dot"></div></div>
+          <div class="body">
+            <h4>Milestone 4 — Relational implementation</h4>
+            <p>Twelve-relation schema, 13 foreign keys, transactional validation, parameterised data access, Flask interface and six analytical queries. I wrote the report section on queries, DML and reproducibility.</p>
+          </div>
+        </div>
+        <div class="tl mine">
+          <div class="date">Nov 2026</div>
+          <div class="rail"><div class="dot"></div></div>
+          <div class="body">
+            <h4>Milestone 5 — Semantic layer <span class="role">my ownership</span></h4>
+            <p>Ontology v1.1.0, FIBO alignment, identity policy, 51 ontology and validation tests, and the validator hook the graph store calls before any write.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="date">Dec 2026</div>
+          <div class="rail"><div class="dot"></div></div>
+          <div class="body">
+            <h4>Milestone 6 — Five-minute talk and demonstration</h4>
+            <p>One-page poster, 1:46 recorded demo, and a rehearsed division of speaking roles across three people.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVIDENCE ================= -->
+<section id="evidence">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">03</div>
+      <h2>Artifacts</h2>
+      <p class="sub">Diagrams, screen captures, a poster and the documents themselves — the work rather than a description of it. Click any image to enlarge.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="gitem rv">
+        <div class="ph"><img src="assets/ui-detail.png" alt="Graph-backed disclosure detail page showing fund metadata, classification context and editable allocation weights"></div>
+        <div class="cap"><b>Working application</b><span>Graph-backed detail view. Weights are edited as a set and saved only if the whole disclosure stays valid — a rejected edit leaves the graph unchanged.</span></div>
+      </div>
+      <div class="gitem rv">
+        <div class="ph"><img src="assets/poster.png" alt="One-page poster titled Extending the Financial Industry Business Ontology to Represent Time-Varying Exchange-Traded Fund Allocations"></div>
+        <div class="cap"><b>Five-minute talk</b><span>The final one-page poster, built around a single question — what does 31% actually mean — with the demo reachable by QR code.</span></div>
+      </div>
+      <div class="gitem rv">
+        <div class="ph"><img src="assets/ui-portfolio.png" alt="Customer portfolio page listing holdings with each available disclosure and its own allocation date"></div>
+        <div class="cap"><b>Holding vs disclosure</b><span>The separation the whole model rests on: the holding date describes the customer’s position, each allocation date describes the provider’s disclosure. They are never merged.</span></div>
+      </div>
+      <div class="gitem rv">
+        <div class="ph"><img src="assets/ui-rejected.png" alt="New disclosure form with a red message explaining that a matching record already exists"></div>
+        <div class="cap"><b>Rejection, explained</b><span>A duplicate disclosure refused by the validator, with a message naming the five fields that collided — the error class, not a stack trace.</span></div>
+      </div>
+    </div>
+
+    <div class="doclist rv">
+      <div class="doc">
+        <div class="name">Milestone 4 report — relational design and data-access layer<span>Three pages, ACM sigconf format</span></div>
+        <div class="kind">PDF</div>
+        <div class="go"><a href="https://github.com/Pyrex111/CSC501_Data_Modeling_Project/blob/main/milestones/04_relational/report/main.pdf" target="_blank" rel="noopener">Open</a></div>
+      </div>
+      <div class="doc">
+        <div class="name">Milestone 5 report — semantic web implementation<span>Ontology, validation and graph-backed application</span></div>
+        <div class="kind">PDF</div>
+        <div class="go"><a href="https://github.com/Pyrex111/CSC501_Data_Modeling_Project/blob/main/milestones/05_semantic/report/main.pdf" target="_blank" rel="noopener">Open</a></div>
+      </div>
+      <div class="doc">
+        <div class="name">Revised ERD and business identity rules<span>Diagram source and assumptions</span></div>
+        <div class="kind">PDF</div>
+        <div class="go"><a href="https://github.com/Pyrex111/CSC501_Data_Modeling_Project/blob/main/milestones/04_relational/figures/etf_allocation_erd_revised.pdf" target="_blank" rel="noopener">Open</a></div>
+      </div>
+      <div class="doc">
+        <div class="name">Demo recording — 1 min 46 s<span>Walkthrough of the graph-backed interface</span></div>
+        <div class="kind">Video</div>
+        <div class="go"><a href="https://drive.google.com/file/d/1XP0qOgmwm4XRoU9it7-l5ROu74dOMyJ7/view" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+      <div class="doc">
+        <div class="name">Source repository and pull requests<span>Project #2 is my Milestone 5 contribution, reviewed and merged</span></div>
+        <div class="kind">Code</div>
+        <div class="go"><a href="https://github.com/Pyrex111/CSC501_Data_Modeling_Project/pulls?q=is%3Apr" target="_blank" rel="noopener">Browse</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section id="reflection">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">04</div>
+      <h2>Reflection on the learning process</h2>
+      <p class="sub">What changed in how I think, what went wrong, and what I would do differently next time.</p>
+    </div>
+
+    <div class="reflect">
+      <div class="pull rv">
+        <blockquote>I started this course believing a database was a place to <span>put</span> data. I finished it believing a database is an argument about what can be <span>proven</span>.</blockquote>
+      </div>
+
+      <div class="rf rv">
+        <span class="n">01</span>
+        <h4>A number travels with its context, or it is not a number</h4>
+        <p>The 31% on a factsheet looked like the simplest thing in the project and turned out to be the hardest. It has a date, a scheme version and a captured source, and without all three it can quietly mean the wrong thing — a change over time read as a difference between funds. I now design so that context is a foreign key, not a footnote.</p>
+      </div>
+
+      <div class="rf rv">
+        <span class="n">02</span>
+        <h4>Say what the machine enforces, and what only I enforce</h4>
+        <p>OWL can express disjointness, keys and cardinality. It cannot tell you that a fund’s weights must sum to 1 within 0.005, or that the capture file must actually exist on disk. Writing that split down as two named rule sets — and making a flag print them — changed the review conversation from “does this work?” to “which rule caught it?”.</p>
+      </div>
+
+      <div class="rf rv">
+        <span class="n">03</span>
+        <h4>Validation is a product feature, not a test file</h4>
+        <p>Early on, validation lived in my test suite. By the end it sat in front of every write: the candidate edit is checked, then applied as one atomic delta, so a rejected save leaves the live graph exactly as it was. Users noticed. Errors became sentences rather than stack traces.</p>
+      </div>
+
+      <div class="rf rv">
+        <span class="n">04</span>
+        <h4>Write for the person who inherits the branch</h4>
+        <p>My handoff was deliberately packaged as an overlay instead of a replacement, because overwriting a teammate’s README to ship my own would have deleted his setup instructions. Documentation is not overhead; it is how a three-person team avoids stepping on each other.</p>
+      </div>
+
+      <div class="rf rv">
+        <span class="n">05</span>
+        <h4>What I would do differently</h4>
+        <p>Freeze the vocabulary in week one. Six naming decisions were revised late, and each revision rippled through the ontology, the validator and the tests. I would also submit smaller pull requests — mine bundled ontology, validator, tests and docs into one review, which made the merge safe but the feedback shallow.</p>
+      </div>
+
+      <div class="rf rv">
+        <span class="n">06</span>
+        <h4>On using AI tools honestly</h4>
+        <p>I used Claude and Copilot during this project, and every use is disclosed in the report and the contribution notes, as the course’s category-D policy requires. What I learned is the boundary: AI is fast at drafting a restriction and slow to know which restriction this domain actually needs. The judgement stayed mine, and so did the verification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">05</div>
+      <h2>What I work with</h2>
+      <p class="sub">Tools are the easy part; the grouping below is about what I can be handed on a Monday.</p>
+    </div>
+    <div class="skillgrid">
+      <div class="sk rv">
+        <h4>Modelling</h4>
+        <ul>
+          <li>Conceptual and relational design <span>ERD, cardinality, identity and uniqueness</span></li>
+          <li>Schema and constraints <span>DDL, foreign keys, transactional validation</span></li>
+          <li>Normalisation and trade-off reasoning</li>
+          <li>Business rules expressed as data, not prose</li>
+        </ul>
+      </div>
+      <div class="sk rv">
+        <h4>Semantic web</h4>
+        <ul>
+          <li>RDF, RDFS and OWL 2 <span>restrictions, keys, property chains</span></li>
+          <li>SPARQL <span>SELECT and UPDATE, result-set parity with SQL</span></li>
+          <li>Protégé 5.6, rdflib, Oxigraph</li>
+          <li>FIBO alignment <span>reuse, extension and documented refusal</span></li>
+        </ul>
+      </div>
+      <div class="sk rv">
+        <h4>Code and delivery</h4>
+        <ul>
+          <li>Python <span>data cleaning, modelling, automation</span></li>
+          <li>SQL and SQLite</li>
+          <li>Flask, unittest <span>189-test suite</span></li>
+          <li>Git and GitHub <span>branching, pull requests, review</span></li>
+        </ul>
+      </div>
+      <div class="sk rv">
+        <h4>Analysis and reporting</h4>
+        <ul>
+          <li>Excel <span>dashboards and analytical reporting</span></li>
+          <li>LaTeX and ACM format</li>
+          <li>Requirement reading and traceability</li>
+          <li>Reproducible builds <span>one-command setup and seed</span></li>
+        </ul>
+      </div>
+      <div class="sk rv">
+        <h4>Working style</h4>
+        <ul>
+          <li>Documentation-first handoffs</li>
+          <li>Small-team coordination and role division</li>
+          <li>Accuracy under deadline</li>
+          <li>Independent learning of unfamiliar tools</li>
+        </ul>
+      </div>
+      <div class="sk rv">
+        <h4>Languages</h4>
+        <ul>
+          <li>English <span>professional and academic</span></li>
+          <li>Mandarin Chinese <span>native</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s talk about<br>data you can defend.</h2>
+      <p>I am looking for data and analytics work — co-op, internship or full-time — where correctness matters as much as presentation. I would be glad to walk through any part of this portfolio.</p>
+    </div>
+    <div class="contact">
+      <div class="ln">Get in touch</div>
+      <a href="mailto:mengchenli@uvic.ca">mengchenli@uvic.ca</a>
+      <a href="tel:+12369673324">236-967-3324</a>
+      <a href="https://github.com/Pyrex111/CSC501_Data_Modeling_Project" target="_blank" rel="noopener">CSC501 project repository</a>
+      <div class="qrbox">
+        <img src="assets/qr-plain.png" alt="QR code that opens this portfolio">
+        <span>Scan to open</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="colophon">
+      <span>Mason Li · Master of Applied Data Science · University of Victoria</span>
+      <span>ePortfolio for CSC501 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img id="lbimg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Enlarged artifact"></div>
+
+<script>
+  // staggered entrance
+  document.querySelectorAll('.rv').forEach((el, i) => {
+    el.style.animationDelay = (Math.min(i % 8, 7) * 55) + 'ms';
+  });
+
+  // active nav
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => spy.observe(s));
+
+  // lightbox
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbimg');
+  document.querySelectorAll('figure img, .gitem img').forEach((img) => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click', () => { lb.classList.remove('on'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { lb.classList.remove('on'); } });
+</script>
+</body>
+</html>
